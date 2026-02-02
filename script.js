@@ -29,6 +29,9 @@ const title_input = document.querySelector("#title")
 const author_input = document.querySelector("#author")
 const pages_input = document.querySelector("#pages")
 const radio = document.querySelectorAll("[name='readorno']")
+const form = document.querySelector("form")
+
+
 
 showButton.addEventListener("click", (event) => {
     event.preventDefault()
@@ -41,10 +44,15 @@ closeButton.addEventListener("click", (event) => {
 });
 
 add.addEventListener("click", (event) => {
-    event.preventDefault()
+     if (author_input.validity.valueMissing) {
+        author_input.setCustomValidity("The author name must be filled!")
+     }
+    else {
+    author_input.setCustomValidity("")
     addBookToLibrary(title_input.value, author_input.value, pages_input.value, (Array.from(radio)).filter((one) => one.checked)[0].value)
     DisplayBooks(myLibrary.slice(-1))
-    console.log(myLibrary)
+    event.preventDefault()
+        }    
 })
 
 function DisplayBooks(array)
